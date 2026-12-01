@@ -11,10 +11,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install FortiCNAPP CLI
+      - name: Install FortiCNAPP CLI and IaC component
         run: |
-          # TODO: replace with the install steps from the Get Started with Opal guide
-          exit 1
+          mkdir -p "$HOME/bin"
+          curl https://raw.githubusercontent.com/lacework/go-sdk/main/cli/install.sh | bash -s -- -d "$HOME/bin"
+          echo "$HOME/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/bin:$PATH"
+          lacework version
+          lacework component install iac
 
       - name: Test custom policies
         working-directory: policies/opal
