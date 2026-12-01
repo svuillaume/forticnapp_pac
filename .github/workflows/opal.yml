@@ -27,8 +27,7 @@ jobs:
       - name: Test custom policies
         working-directory: policies/opal
         run: |
-          lacework iac policy test -d sample_custom_policy --noninteractive
-          lacework iac policy test -d ebs_volume_encrypted --noninteractive
+          lacework iac scan -d tf --noninteractive
 
       - name: Scan Terraform
         run: |
