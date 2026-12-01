@@ -26,5 +26,5 @@ jobs:
 
       - name: Scan Terraform
         run: |
-          lacework iac scan -d tf --noninteractive --jsonn > iac-results.json
+          lacework iac scan -d tf --noninteractive --json > iac-results.json
           cat iac-results.json
