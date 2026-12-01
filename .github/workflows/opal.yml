@@ -1,0 +1,30 @@
+name: IaC policy checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  opal:
+    runs-on: ubuntu-latest
+    env:
+      LW_ACCOUNT: ${{ secrets.LW_ACCOUNT }}
+      LW_API_KEY: ${{ secrets.LW_API_KEY }}
+      LW_API_SECRET: ${{ secrets.LW_API_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install FortiCNAPP CLI and IaC component
+        run: |
+          mkdir -p "$HOME/bin"
+          curl https://raw.githubusercontent.com/lacework/go-sdk/main/cli/install.sh | bash -s -- -d "$HOME/bin"
+          echo "$HOME/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/bin:$PATH"
+          lacework version
+          lacework component install iac --noninteractive
+
+      - name: Scan Terraform
+        run: |
+          lacework iac scan -d tf --noninteractive --json > iac-results.json
+          cat iac-results.json
