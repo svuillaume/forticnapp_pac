@@ -1,0 +1,20 @@
+category: Logging
+checkTool: opal
+checkType: Terraform
+description: "example policy"
+provider: AWS
+severity: Medium
+title: "Sample Custom Policy"
+guidelines: |-
+  Optional guidelines: Add further detail here. Suggested template below.
+  #### Description
+  Add more detailed description here 
+
+  #### Rationale
+  Add rationale here
+
+  #### Remediation
+  Add remediation detail here.
+
+  #### References
+  * Add list of useful links here
