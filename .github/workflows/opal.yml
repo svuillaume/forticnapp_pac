@@ -1,0 +1,36 @@
+name: IaC policy checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  opal:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install FortiCNAPP CLI
+        run: |
+          # TODO: replace with the install steps from the Get Started with Opal guide
+          exit 1
+
+      - name: Test custom policies
+        working-directory: policies/opal
+        env:
+          LW_ACCOUNT: ${{ secrets.LW_ACCOUNT }}
+          LW_API_KEY: ${{ secrets.LW_API_KEY }}
+          LW_API_SECRET: ${{ secrets.LW_API_SECRET }}
+        run: |
+          lacework iac policy test -d sample_custom_policy
+          lacework iac policy test -d ebs_volume_encrypted
+
+      - name: Scan Terraform
+        env:
+          LW_ACCOUNT: ${{ secrets.LW_ACCOUNT }}
+          LW_API_KEY: ${{ secrets.LW_API_KEY }}
+          LW_API_SECRET: ${{ secrets.LW_API_SECRET }}
+        run: |
+          # TODO: add the scan command after confirming flags with: lacework iac scan --help
+          exit 1
