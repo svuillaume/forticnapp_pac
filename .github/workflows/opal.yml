@@ -24,7 +24,9 @@ jobs:
           lacework version
           lacework component install iac --noninteractive
 
+
       - name: Scan Terraform
         run: |
-          lacework iac scan -d tf --noninteractive --json > iac-results.json
+          lacework iac scan -d tf --custom-policy-dir=. --noninteractive --format=json > iac-results.json
           cat iac-results.json
+      
