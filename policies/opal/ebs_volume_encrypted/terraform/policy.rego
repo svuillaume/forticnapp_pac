@@ -1,23 +1,11 @@
-package policies.ebs_volume_encrypted
+package policies.simple_policy_custom_message
 
-import data.lacework.iac
+import rego.v1
 
-resource_type = "MULTIPLE"
+resource_type := "aws_ebs_volume"
 
-ebs_volumes = iac.resources("aws_ebs_volume")
-
-policy[p] {
-    resource = ebs_volumes[_]
-    is_encrypted(resource)
-    p = iac.allow_resource(resource)
+deny contains msg if {
+	not input.encrypted
+	msg = "EBS volumes should be encrypted"
 }
 
-policy[p] {
-    resource = ebs_volumes[_]
-    not is_encrypted(resource)
-    p = iac.deny_resource_with_message(resource, "EBS volume must be encrypted")
-}
-
-is_encrypted(resource) {
-    resource.encrypted == true
-}

@@ -1,0 +1,15 @@
+default:
+    iac:
+        enabled: true
+        scan:
+            exitConditions:
+                enabled: true
+                any:
+                    - attribute: severity
+                      value: high
+                      operator: '>'
+                      threshold: 0
+                    - attribute: severity
+                      value: critical
+                      operator: '>'
+                      threshold: 0
